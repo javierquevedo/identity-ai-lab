@@ -3,7 +3,8 @@
 ## Current checkpoint
 
 ### Session 1 — LLM fundamentals
-- Current exercise: interactive chat implemented. Javier built the conversation loop, message history and finish-reason policy. Codex provided readline scaffolding, shared metrics and HTTP error handling.
+- Current exercise: structured outputs. Javier defined the Zod classification schema and inferred TypeScript type. Codex exported the schema and added 18 local unit tests. Both `npm test` and `npm run typecheck` passed.
+- Interactive chat implemented. Javier built the conversation loop, message history and finish-reason policy. Codex provided readline scaffolding, shared metrics and HTTP error handling.
 - Completed: single-turn TypeScript CLI using Vercel AI SDK Core with the direct Google Gemini provider and instructions loaded from `src/instructions.txt`.
 - Javier implemented the protected LLM request and initial output. Codex set up project scaffolding and, at Javier's explicit request, helped load instructions from file and format usage/latency/finish-reason output.
 - Verified locally: `npm run typecheck` passed. A mocked Gemini response verified request prompt and system instructions, output formatting, and token metrics. No live request in these checks.
@@ -12,7 +13,8 @@
 - Only stop commits a user/assistant pair. Failed and truncated turns are discarded. Retries are manual. Other HTTP errors still propagate.
 - Javier observed 78 then 113 input tokens across two greetings and identified quadratic cumulative input growth for fixed-size turns with full history.
 - Local mocked sequence 200, 429, 503, 200, 401 confirmed message counts 1, 3, 3, 3, 5 and exit code 1.
-- Next: verify multi-turn recall and discuss how to handle a request to continue after truncation, then explore structured outputs.
+- Derive scope from the domain in application code and defer tool selection to the tool-calling exercise. The schema currently strips unknown keys.
+- Next: decide whether to reject extra fields, then connect the classifier to Gemini and check classification quality.
 
 ## Course plan
 
