@@ -3,14 +3,16 @@
 ## Current checkpoint
 
 ### Session 1 — LLM fundamentals
-- Current exercise: interactive conversation and context management. Javier has reasoned about message-array history, keeping instructions separate, and retaining a failed user turn for retry. Implementation has not started yet.
+- Current exercise: interactive chat implemented. Javier built the conversation loop, message history and finish-reason policy. Codex provided readline scaffolding, shared metrics and HTTP error handling.
 - Completed: single-turn TypeScript CLI using Vercel AI SDK Core with the direct Google Gemini provider and instructions loaded from `src/instructions.txt`.
 - Javier implemented the protected LLM request and initial output. Codex set up project scaffolding and, at Javier's explicit request, helped load instructions from file and format usage/latency/finish-reason output.
 - Verified locally: `npm run typecheck` passed. A mocked Gemini response verified request prompt and system instructions, output formatting, and token metrics. No live request in these checks.
 - Javier ran live Gemini requests: 11 input / 43 output tokens and 657 ms for a one-sentence PKCE question; 15 / 674 and 2628 ms for a 500-word request; repeated first prompt 11 / 43 and 832 ms. Finish reason was `stop`; `reasoningTokens` reported 0. With `maxOutputTokens: 300`, the long request returned 296 output tokens and `finishReason: length`.
 - Decisions: use `instructions` with AI SDK 7 (the SDK marks `system` deprecated); use Google AI Studio free-tier Gemini API, direct provider, no Vercel AI Gateway. Do not rely on LLM instructions for authorization; enforce access in trusted runtime/API/MCP layers.
-- Unresolved: free-tier quotas vary by project/model; inspect AI Studio rate limits. Conversation retry semantics and policy for truncated turns still need design.
-- Next: Javier implements a readline chat loop, then adds a `ModelMessage[]` history and tests multi-turn recall. System instructions remain separate and are sent on each request.
+- Only stop commits a user/assistant pair. Failed and truncated turns are discarded. Retries are manual. Other HTTP errors still propagate.
+- Javier observed 78 then 113 input tokens across two greetings and identified quadratic cumulative input growth for fixed-size turns with full history.
+- Local mocked sequence 200, 429, 503, 200, 401 confirmed message counts 1, 3, 3, 3, 5 and exit code 1.
+- Next: verify multi-turn recall and discuss how to handle a request to continue after truncation, then explore structured outputs.
 
 ## Course plan
 

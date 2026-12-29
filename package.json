@@ -6,6 +6,7 @@
     "node": ">=22.9.0"
   },
   "scripts": {
+    "chat": "node --env-file-if-exists=.env --import tsx src/chat.ts",
     "ask": "node --env-file-if-exists=.env --import tsx src/index.ts",
     "typecheck": "tsc --noEmit"
   },
